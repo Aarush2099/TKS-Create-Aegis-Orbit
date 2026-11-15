@@ -81,8 +81,8 @@ class ControlBarrierShield:
                 "d_safe has no validated derived value; explicit "
                 "allow_unvalidated_d_safe=True is required for an override"
             )
-        if barrier_type not in ("spatial", "ttc"):
-            raise ValueError("barrier_type must be 'spatial' or 'ttc'")
+        if barrier_type not in ("spatial", "ttc", "roe"):
+            raise ValueError("barrier_type must be 'spatial', 'ttc', or 'roe'")
         if not np.isfinite(gamma) or gamma < 0.0:
             raise ValueError("gamma must be finite and non-negative")
         self.d_safe = float(d_safe)
@@ -104,13 +104,16 @@ class ControlBarrierShield:
         """
         return float(np.dot(r, r) - self.d_safe**2)
 
-    def filter_action(self, state, u_nom):
+    def filter_action(self, state, u_nom, *, sma_m=7000e3, mean_motion=None, u_arg_lat=0.0):
         """Project a nominal acceleration through the CBF constraint.
 
         Args:
             state: 12-state [r_sat, v_sat, r_deb, v_deb], in meters and meters
                 per second.
             u_nom: Nominal acceleration in meters per second squared.
+            sma_m: Reference orbit semi-major axis in meters (used for ROE barrier).
+            mean_motion: Mean motion in rad/s (optional, computed from sma_m if omitted).
+            u_arg_lat: Mean argument of latitude in radians.
 
         Returns:
             Tuple of safe acceleration, override flag, and QP feasibility flag.
@@ -120,6 +123,23 @@ class ControlBarrierShield:
         r = state[0:3] - state[6:9]
         v = state[3:6] - state[9:12]
         f = np.zeros(3) if self.drift_fn is None else np.asarray(self.drift_fn(state), float)
+
+        if self.barrier_type == "roe":
+            from aegis_orbit.shields.roe_barrier import roe_barrier_constraint
+            if mean_motion is None:
+                mean_motion = float(np.sqrt(3.986004418e14 / (sma_m ** 3)))
+            x_rel = np.concatenate([r, v])
+            _, a, b = roe_barrier_constraint(
+                x_rel,
+                sma_m=sma_m,
+                mean_motion=mean_motion,
+                d_safe=self.d_safe,
+                gamma=self.gamma,
+                u_arg_lat=u_arg_lat,
+            )
+            u_safe, feasible = _project_halfspace_box(u_nom, a, b, self.u_max)
+            overridden = not np.array_equal(u_safe, u_nom)
+            return u_safe, overridden, feasible
 
         if self.barrier_type == "ttc":
             _, _, _, a, b = _ttc_constraint(
