@@ -27,7 +27,7 @@ Ranking by `relative_speed_mps` versus miss distance over the same 9,890 events 
 
 ## Limits
 
-The archive is the unfiltered training set, not the competition test set. The window is inclusive. The baseline is a consistency check. The archive's data terms are unresolved, and the repository is private. The archive remains in Git history.
+The archive is the unfiltered training set, not the competition test set. The window is inclusive. The baseline is a consistency check. The archive's data terms are unresolved. This repository is public. Its Git history contains no ESA/Kelvins archive.
 
 ## Reproduce
 

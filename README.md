@@ -1,5 +1,7 @@
 # AegisOrbit
 
+Research prototype for satellite conjunction simulation: Soft Actor-Critic, Clohessy-Wiltshire dynamics, optional J2/drag, and a control-barrier-function action filter, plus an ESA CDM screening ledger.
+
 AegisOrbit is a research prototype for satellite conjunction simulations using
 Soft Actor-Critic (SAC), Clohessy-Wiltshire relative dynamics, optional J2/drag
 perturbations, and a control-barrier-function (CBF) action filter.
@@ -40,11 +42,19 @@ or a validated safety setting.
 
 Python 3.10 or newer is required.
 
+Windows (PowerShell):
+
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements-dev.txt
 python -m pip install -e .
+```
+
+POSIX:
+
+```sh
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements-dev.txt && pip install -e .
 ```
 
 ## Tests
@@ -95,19 +105,22 @@ uses `results\rerun_primary_20261014\policies` as its default policy input,
 which is not included in a public clone, so provide an available `-PolicyDir`
 when using it.
 
-## Reproducibility and Included Data
+## Reproducibility and external data
 
-The repository includes the trained actor checkpoints (`*.pt`), historical
-result tables/logs under `results/`, and the separately obtained ESA/Kelvins
-archive under `data/external/esa_cdm/`. Install Git LFS before cloning so the
-large result files and dataset archive are retrieved; otherwise, Git LFS
-pointer files may be checked out in their place. The archive remains subject
-to its upstream terms and is not covered by this repository's MIT license.
+Actor checkpoints (`*.pt`), historical result tables and logs under
+`results/`, and the ESA/Kelvins archive under `data/external/esa_cdm/` are
+not in this repository or its Git history. `.gitignore` excludes them, and
+there are no Git LFS objects to fetch, so cloning the source does not
+require Git LFS. `.gitattributes` names those paths as LFS patterns only; it
+does not add the files.
 
-The included checkpoints and evaluation artifacts support reproducing
-historical numbers. Dataset investigations use the included archive. New runs
-write outputs that should be identified by their manifest, policy/config
-hashes, and seed ranges.
+Place a separately obtained archive at
+`data/external/esa_cdm/train_data.zip` before ledger commands that read it.
+The archive remains subject to its upstream terms and is not covered by this
+repository's MIT license. See [ledger/README.md](ledger/README.md).
+
+New runs write outputs that should be identified by their manifest,
+policy/config hashes, and seed ranges.
 
 ## License
 
