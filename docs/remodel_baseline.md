@@ -1,5 +1,7 @@
 # Remodel Baseline
 
+The commits and Git LFS paths recorded in this note are from a local working tree. They are not in this repository's history.
+
 ## Repository state
 
 `git status --short` printed no entries.

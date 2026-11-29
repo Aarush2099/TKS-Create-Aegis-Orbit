@@ -12,7 +12,7 @@ perturbations, and a control-barrier-function (CBF) action filter.
 |---|---|
 | `ledger/` | Screening ledger for ESA CDM conjunction events (see [ledger/README.md](ledger/README.md)) |
 | `aegis_orbit/`, `planning/`, `benchmarks/`, `configs/`, `scripts/` | Simulator and shield feasibility work (see [docs/shield_comparison.md](docs/shield_comparison.md) and [docs/unshielded_baseline.md](docs/unshielded_baseline.md)) |
-| `results/` | Historical research outputs; referenced by docs and benchmarks, so do not move |
+| `results/` | Local historical research outputs referenced by docs and benchmarks; not tracked |
 | `docs/` | Research record and rules; `docs/cleanup/` holds internal audit files |
 | `tests/` | Pytest suite |
 | `data/` | Local external data, not tracked (see [ledger/README.md](ledger/README.md)) |
