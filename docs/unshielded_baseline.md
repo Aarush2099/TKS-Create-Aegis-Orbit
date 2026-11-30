@@ -20,14 +20,27 @@ steps, closing speed `0.5 m/s`, reporting radius `106.7 m`, and hard-body radius
 
 ## Reward
 
-The training reward is
+The training reward is computed in
+`benchmarks/run_unshielded_benchmark.py` (`reward_components`) from the
+official config values in `configs/sac_unshielded.yaml`. Each step adds
+four terms:
 
-`-1000 ||u|| - 100 max(0, d_safe-distance) - 100 I(collision) + 1 I(horizon survived)`.
+- fuel: `-fuel_weight ||u_clipped||`, with `fuel_weight = 1.0`. This is
+  a per-step proxy in m/s^2.
+- collision: `-collision_penalty` on the first step where
+  `min_distance_in_step < hard_body_radius_m` (10 m), and 0 otherwise,
+  with `collision_penalty = 100`.
+- proximity: `-proximity_weight * max(0, proximity_reference_m - distance)`,
+  with `proximity_reference_m = 67.0` m. The official primary run sets
+  `proximity_weight = 0`, so this term is zero. The ablation weights
+  0.01 and 0.1 are separate methods, not the primary result.
+- survival: `+survival_bonus` if the episode reaches the 600-step
+  horizon without a collision, and 0 otherwise, with
+  `survival_bonus = 10`.
 
-The fuel term is a proxy in m/s^2 per step, the proximity term shapes learning,
-and the collision penalty marks the hard-body event. Metrics reported by the
-benchmark are unshaped collision rate, distance, fuel, and clipping rate. The
-proximity term must be ablated in a later report.
+The total is the sum of those terms. Metrics reported by the benchmark
+are unshaped collision rate, distance, fuel, and clipping rate, not
+this training reward.
 
 ## Oracle and baselines
 
