@@ -1,0 +1,31 @@
+{
+  "title": "Inventory of local historical runs used for docs/results_summary.md",
+  "computed_on": "2026-11-30",
+  "source_archive": {
+    "path_on_analysis_machine": "/workspace/aegis/results_nomodels.zip",
+    "sha256": "9f0c3915a956665e2ef67e2f9a1d6771baa5a3a2072832ef342abccd40f9d7ab",
+    "bytes": 288947989,
+    "note": "Ben's local results/ folder without *.pt weights. Not committed."
+  },
+  "recommended_official": {
+    "unshielded_step_2c": "results/rerun_primary_20261014/",
+    "exact_cw_shield": "results/shield_comparison_20261014/",
+    "cw_vs_cw_j2_shield": "results/shield_comparison_cw_vs_j2_20261014/",
+    "parameter_grid_reference_not_outcomes": "results/shield_grid_20261014/"
+  },
+  "not_official": {
+    "interrupted_evidence_only": "results/rerun_primary_20261013/",
+    "superseded_pre_step2c": "results/superseded/20261011_143208/",
+    "earlier_unshielded_corroborating": "top-level results/unshielded_benchmark.csv and results/training_log.csv (2026-10-13, config_hash ba9c7cbffbc6)",
+    "diagnostic_exploratory": [
+      "results/shield_feasibility_pilot_20261016/",
+      "results/shield_gain_feasibility_pilot_20261016_alpha003/",
+      "results/seed4_logging_rerun_20261016/",
+      "results/task1_sigma_investigation_20261016/",
+      "results/training_gap_diagnostic_20261016/",
+      "results/cbf_root_cause_20261017/",
+      "results/original_scenario_feasibility_20261017/",
+      "results/sigma_miss_shield_sweep_20261017/"
+    ]
+  }
+}

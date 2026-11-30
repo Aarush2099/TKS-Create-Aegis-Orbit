@@ -1,0 +1,6 @@
+source,method,train_seed,n_episodes,collisions,collision_rate,mean_fuel_mps,mean_min_distance_m,eval_seed_start,eval_seed_end,config_hash
+results/rerun_primary_20261014/unshielded_benchmark.csv,sac_primary,0,100,0,0.0,0.06396189856871831,11.06207862415262,10000,10099,75f49d8ad691
+results/rerun_primary_20261014/unshielded_benchmark.csv,sac_primary,1,100,15,0.15,0.019191843213363778,10.30970437689385,10000,10099,75f49d8ad691
+results/rerun_primary_20261014/unshielded_benchmark.csv,sac_primary,2,100,0,0.0,0.04065874629610964,10.683710163369426,10000,10099,75f49d8ad691
+results/rerun_primary_20261014/unshielded_benchmark.csv,sac_primary,3,100,0,0.0,0.08546653138907268,10.682368383896176,10000,10099,75f49d8ad691
+results/rerun_primary_20261014/unshielded_benchmark.csv,sac_primary,4,100,0,0.0,0.03816092767298222,11.058774923468768,10000,10099,75f49d8ad691

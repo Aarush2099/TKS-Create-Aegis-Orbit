@@ -1,0 +1,6 @@
+source,"PARAMETER-SWEEP, NOT A DERIVED SAFE RADIUS",d_safe_m,min_h_m2,fraction_start_h_nonnegative,sampled_start_count,verdict
+results/shield_grid_20261014/shield_grid.csv,"PARAMETER-SWEEP, NOT A DERIVED SAFE RADIUS",30.0,3589.0,1.0,202,PASS
+results/shield_grid_20261014/shield_grid.csv,"PARAMETER-SWEEP, NOT A DERIVED SAFE RADIUS",40.0,2889.0,1.0,202,PASS
+results/shield_grid_20261014/shield_grid.csv,"PARAMETER-SWEEP, NOT A DERIVED SAFE RADIUS",50.0,1989.0,1.0,202,PASS
+results/shield_grid_20261014/shield_grid.csv,"PARAMETER-SWEEP, NOT A DERIVED SAFE RADIUS",60.0,889.0,1.0,202,PASS
+results/shield_grid_20261014/shield_grid.csv,"PARAMETER-SWEEP, NOT A DERIVED SAFE RADIUS",67.0,0.0,1.0,202,PASS

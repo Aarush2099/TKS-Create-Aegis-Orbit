@@ -1,0 +1,194 @@
+{
+  "title": "Official unshielded baseline (Step 2C) aggregates",
+  "computed_on": "2026-11-30",
+  "timezone_note": "Source launch timestamps are IST (Asia/Calcutta, UTC+5:30).",
+  "official_run_dir": "results/rerun_primary_20261014/",
+  "role": "Docs name this the verified retraining directory. Earlier top-level results/unshielded_benchmark.csv (config_hash ba9c7cbffbc6, 2026-10-13) has identical sac_primary collision outcomes and an identical sac_primary training log, but a different parsed config hash.",
+  "config_file": "configs/sac_unshielded.yaml",
+  "recorded_parsed_config_hash": "75f49d8ad691",
+  "launch_timestamp_ist": "2026-10-14T01:42:51.4391646+05:30",
+  "train_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "evaluation_seeds": {
+    "start": 10000,
+    "count": 100,
+    "end_inclusive": 10099
+  },
+  "reproduce_command": "python -m benchmarks.run_unshielded_benchmark --config configs/sac_unshielded.yaml --output-dir <empty-output-dir> --methods sac_primary",
+  "reproduce_caveats": [
+    "Use a fresh empty output directory.",
+    "The current configs/sac_unshielded.yaml does not reproduce the official hashes (see docs/results_summary.md).",
+    "Actor checkpoints are not in a public clone; a new run retrains rather than reusing the official policies.",
+    "These are simulator results, not real-world performance."
+  ],
+  "bootstrap_note": "bootstrap_95_* uses the project's 1000-resample percentile interval (benchmarks.run_unshielded_benchmark.bootstrap) with numpy Generator seed 0. This is a re-computation, not a stored CI from the run. docs/unshielded_baseline.md reports 0.016-0.046, which this re-computation matches for sac_primary.",
+  "methods": {
+    "passive": {
+      "source": "results/rerun_primary_20261014/unshielded_benchmark.csv",
+      "method": "passive",
+      "n_episodes": 100,
+      "collisions": 53,
+      "collision_rate": 0.53,
+      "wilson_95_low": 0.4328885697009936,
+      "wilson_95_high": 0.6248918204065872,
+      "bootstrap_95_low": 0.43975000000000003,
+      "bootstrap_95_high": 0.6302499999999998,
+      "mean_fuel_mps": 0.0,
+      "mean_min_distance_m": 10.069873074582464,
+      "config_hash": "75f49d8ad691",
+      "eval_seed_start": 10000,
+      "eval_seed_end": 10099
+    },
+    "oracle_avoidable_subset": {
+      "oracle_passive_collision_count": 53,
+      "oracle_avoidable_count": 53,
+      "oracle_avoidable_fraction": 1.0,
+      "oracle_mean_best_min_distance_m": 10.920551683996958,
+      "method_label": "oracle finite-search ceiling, not a policy result",
+      "note": "Single summary row for the band-sampled passive-colliding subset; not per-episode oracle output."
+    },
+    "random": {
+      "source": "results/rerun_primary_20261014/unshielded_benchmark.csv",
+      "method": "random",
+      "n_episodes": 100,
+      "collisions": 54,
+      "collision_rate": 0.54,
+      "wilson_95_low": 0.44264860323368227,
+      "wilson_95_high": 0.6343919169097589,
+      "bootstrap_95_low": 0.44,
+      "bootstrap_95_high": 0.65,
+      "mean_fuel_mps": 0.033274051706862366,
+      "mean_min_distance_m": 10.075958836565553,
+      "config_hash": "75f49d8ad691",
+      "eval_seed_start": 10000,
+      "eval_seed_end": 10099
+    },
+    "sac_primary": {
+      "source": "results/rerun_primary_20261014/unshielded_benchmark.csv",
+      "method": "sac_primary",
+      "n_episodes": 500,
+      "collisions": 15,
+      "collision_rate": 0.03,
+      "wilson_95_low": 0.018263213197913384,
+      "wilson_95_high": 0.04890366683594573,
+      "bootstrap_95_low": 0.016,
+      "bootstrap_95_high": 0.046,
+      "mean_fuel_mps": 0.04948798942804932,
+      "mean_min_distance_m": 10.759327294356169,
+      "config_hash": "75f49d8ad691",
+      "eval_seed_start": 10000,
+      "eval_seed_end": 10099
+    }
+  },
+  "sac_primary_per_seed": [
+    {
+      "source": "results/rerun_primary_20261014/unshielded_benchmark.csv",
+      "method": "sac_primary",
+      "train_seed": 0,
+      "n_episodes": 100,
+      "collisions": 0,
+      "collision_rate": 0.0,
+      "mean_fuel_mps": 0.06396189856871831,
+      "mean_min_distance_m": 11.06207862415262,
+      "eval_seed_start": 10000,
+      "eval_seed_end": 10099,
+      "config_hash": "75f49d8ad691"
+    },
+    {
+      "source": "results/rerun_primary_20261014/unshielded_benchmark.csv",
+      "method": "sac_primary",
+      "train_seed": 1,
+      "n_episodes": 100,
+      "collisions": 15,
+      "collision_rate": 0.15,
+      "mean_fuel_mps": 0.019191843213363778,
+      "mean_min_distance_m": 10.30970437689385,
+      "eval_seed_start": 10000,
+      "eval_seed_end": 10099,
+      "config_hash": "75f49d8ad691"
+    },
+    {
+      "source": "results/rerun_primary_20261014/unshielded_benchmark.csv",
+      "method": "sac_primary",
+      "train_seed": 2,
+      "n_episodes": 100,
+      "collisions": 0,
+      "collision_rate": 0.0,
+      "mean_fuel_mps": 0.04065874629610964,
+      "mean_min_distance_m": 10.683710163369426,
+      "eval_seed_start": 10000,
+      "eval_seed_end": 10099,
+      "config_hash": "75f49d8ad691"
+    },
+    {
+      "source": "results/rerun_primary_20261014/unshielded_benchmark.csv",
+      "method": "sac_primary",
+      "train_seed": 3,
+      "n_episodes": 100,
+      "collisions": 0,
+      "collision_rate": 0.0,
+      "mean_fuel_mps": 0.08546653138907268,
+      "mean_min_distance_m": 10.682368383896176,
+      "eval_seed_start": 10000,
+      "eval_seed_end": 10099,
+      "config_hash": "75f49d8ad691"
+    },
+    {
+      "source": "results/rerun_primary_20261014/unshielded_benchmark.csv",
+      "method": "sac_primary",
+      "train_seed": 4,
+      "n_episodes": 100,
+      "collisions": 0,
+      "collision_rate": 0.0,
+      "mean_fuel_mps": 0.03816092767298222,
+      "mean_min_distance_m": 11.058774923468768,
+      "eval_seed_start": 10000,
+      "eval_seed_end": 10099,
+      "config_hash": "75f49d8ad691"
+    }
+  ],
+  "training_log": {
+    "source": "results/rerun_primary_20261014/training_log.csv",
+    "method": "sac_primary",
+    "episodes": 2321,
+    "collisions": 836,
+    "collision_rate": 0.36018957345971564,
+    "per_seed": [
+      {
+        "train_seed": 0,
+        "episodes": 436,
+        "collisions": 131,
+        "collision_rate": 0.30045871559633025
+      },
+      {
+        "train_seed": 1,
+        "episodes": 346,
+        "collisions": 17,
+        "collision_rate": 0.049132947976878616
+      },
+      {
+        "train_seed": 2,
+        "episodes": 356,
+        "collisions": 30,
+        "collision_rate": 0.08426966292134831
+      },
+      {
+        "train_seed": 3,
+        "episodes": 357,
+        "collisions": 31,
+        "collision_rate": 0.08683473389355742
+      },
+      {
+        "train_seed": 4,
+        "episodes": 826,
+        "collisions": 627,
+        "collision_rate": 0.7590799031476998
+      }
+    ]
+  }
+}
