@@ -3,3 +3,6 @@ results/rerun_primary_20261014/stability_log.csv filter=lfs diff=lfs merge=lfs -
 results/shield_comparison_cw_vs_j2_20261014/shield_comparison_steps.csv filter=lfs diff=lfs merge=lfs -text
 results/shield_comparison_20261014/shield_comparison_steps.csv filter=lfs diff=lfs merge=lfs -text
 data/external/esa_cdm/train_data.zip filter=lfs diff=lfs merge=lfs -text
+
+# Keep the October working-tree bytes (CRLF) exact, including the frozen SHA-256.
+configs/archive/sac_unshielded_20261014.yaml -text

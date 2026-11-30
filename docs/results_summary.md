@@ -196,8 +196,9 @@ CSV and shield-off fuel from the shield CSV, as the existing docs do.
 Commands are the recorded launches, rewritten with POSIX paths. Use a
 fresh empty `--output-dir`. A public clone does not include actor
 checkpoints or `results/`, so shield commands need a local `--policy-dir`.
-See also the config-hash mismatch below: a rerun with the current
-`configs/sac_unshielded.yaml` will not carry the official hashes.
+See also the config-hash note below: a rerun with the current
+`configs/sac_unshielded.yaml`, or with the archived 15 Oct file, will
+not carry the 13–14 Oct parsed hashes.
 
 Policy SHA-256 values are copied from the recorded manifests and
 `results/rerun_primary_20261014/policies/index.csv`. The `.pt` weight
@@ -350,34 +351,40 @@ These are disagreements or gaps relative to the existing docs or to
 the current repository files. Collision counts in the official tables
 recomputed cleanly.
 
-1. **Current config hashes do not match the official runs.** The
-   official 14 Oct unshielded run recorded parsed-config hash
-   `75f49d8ad691` (SHA-256 of the canonical JSON of the parsed YAML,
-   truncated to 12 hex characters). The earlier 13 Oct run recorded
-   `ba9c7cbffbc6`. Later diagnostics froze the raw-file SHA-256 of
-   `configs/sac_unshielded.yaml` as
-   `098391214ac211765190e2c84b81f60a51ee5c8d9d5ce4cf3aa5eae5c2ec6426`
-   (stated as of 15 Oct 2026 in
-   [docs/results_cw_vs_j2.md](results_cw_vs_j2.md)). The file now in
-   this repository hashes to
-   `6493e571de580870d551eec8e3ff31bce32cc32a1ffe0084d7f2990168177fcd`,
-   and its parsed config hash is `f67d7f9490fd`. The official runs
-   were recorded with `git_commit: "no git"`, and this repository's
-   first commit already contains the current file, so the October
-   bytes are not recoverable from Git history. A rerun with the
-   current file will not reproduce the official hashes. This summary
-   does not change the config.
+1. **The 15 Oct frozen file was found; the 13–14 Oct parsed hashes
+   were not.** On 30 Nov 2026 the working-tree file
+   `C:\Users\Aarush\TKS Create Aegis Orbit\configs\sac_unshielded.yaml`
+   was copied read-only from Ben's computer. Its last write time was
+   14 Oct 2026, 4:24:55 PM IST (Asia/Calcutta). Its SHA-256 is
+   `098391214ac211765190e2c84b81f60a51ee5c8d9d5ce4cf3aa5eae5c2ec6426`,
+   which is the exact digest later diagnostics froze as of 15 Oct 2026
+   in [docs/results_cw_vs_j2.md](results_cw_vs_j2.md). Those exact
+   bytes are archived at
+   [`configs/archive/sac_unshielded_20261014.yaml`](../configs/archive/sac_unshielded_20261014.yaml)
+   and are not used to overwrite the current official config path.
+   The archived file uses CRLF line endings. The current
+   `configs/sac_unshielded.yaml` is the same text with LF endings and
+   therefore hashes to
+   `6493e571de580870d551eec8e3ff31bce32cc32a1ffe0084d7f2990168177fcd`.
+   Both files parse to the same config and the same parsed hash
+   `f67d7f9490fd`. That is not the hash recorded by the official
+   unshielded run (`75f49d8ad691` at 14 Oct 2026, 01:42 IST
+   (Asia/Calcutta)) or by the earlier 13 Oct run (`ba9c7cbffbc6`).
+   No copy that parses to either of those hashes was present under
+   the project tree, and the project's local Git history (first
+   commit 18 Oct 2026) already has the LF form of this same content.
+   A rerun with the current or archived file will not carry the
+   13–14 Oct parsed hashes. This summary does not change the current
+   config.
 
-2. **Reward formula in [docs/unshielded_baseline.md](unshielded_baseline.md)
-   does not match the official config or the code.** The doc writes
+2. **The reward formula in [docs/unshielded_baseline.md](unshielded_baseline.md)
+   has been corrected.** It previously wrote
    `-1000 ||u|| - 100 max(0, d_safe - distance) - 100 I(collision) + 1
-   I(horizon survived)`. The current (and, as committed, only)
-   `configs/sac_unshielded.yaml` uses `fuel_weight: 1.0`,
-   `collision_penalty: 100.0`, `proximity_weight: 0.0`, and
-   `survival_bonus: 10.0`, which is also what
-   `benchmarks/run_unshielded_benchmark.py` reads. The evaluation
-   collision tables do not depend on the reward scaling, but the
-   written formula is stale.
+   I(horizon survived)`. It now follows
+   `benchmarks/run_unshielded_benchmark.py` (`reward_components`) and
+   the official config: `fuel_weight = 1.0`, `collision_penalty = 100`,
+   `proximity_weight = 0` on the primary run, and `survival_bonus = 10`.
+   The evaluation collision tables did not depend on that scaling.
 
 3. **The 67.5 m endpoint confirmation is not in the available
    artifacts.** The unshielded baseline doc says the band was
