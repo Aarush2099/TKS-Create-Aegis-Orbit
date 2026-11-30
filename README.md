@@ -13,7 +13,8 @@ perturbations, and a control-barrier-function (CBF) action filter.
 | `ledger/` | Screening ledger for ESA CDM conjunction events (see [ledger/README.md](ledger/README.md)) |
 | `aegis_orbit/`, `planning/`, `benchmarks/`, `configs/`, `scripts/` | Simulator and shield feasibility work (see [docs/shield_comparison.md](docs/shield_comparison.md) and [docs/unshielded_baseline.md](docs/unshielded_baseline.md)) |
 | `results/` | Local historical research outputs referenced by docs and benchmarks; not tracked |
-| `docs/` | Research record and rules; `docs/cleanup/` holds internal audit files |
+| `docs/` | Research record and rules; start with [docs/results_summary.md](docs/results_summary.md) and [docs/claims_and_scope.md](docs/claims_and_scope.md); `docs/cleanup/` holds internal audit files |
+| `results_public/` | Small aggregate CSVs and JSON recomputed from the local historical `results/` tree; no raw logs or CDM rows |
 | `tests/` | Pytest suite |
 | `data/` | Local external data, not tracked (see [ledger/README.md](ledger/README.md)) |
 
@@ -27,12 +28,30 @@ for the original geometry; the shield therefore did not demonstrate safe
 operation in that setting. Baseline and shield results are simulator results,
 not evidence of real-world performance. Detailed root-cause reports are local
 analysis artifacts under `results/` and are not included in a public source
-clone.
+clone. A verifiable aggregate recount of the official runs is in
+[docs/results_summary.md](docs/results_summary.md).
 
-The physical `sigma_miss` estimate and derived safe radius remain unresolved
-placeholders. The official configuration keeps `sigma_miss_m` null, and
-exploratory `d_safe` values are not accepted physical safety thresholds. Drag
-comparisons requiring unsourced ballistic coefficients are not included.
+### Open parameters
+
+These inputs are unresolved. None of them is a validated physical parameter.
+The full write-up is the Open parameters section of
+[docs/claims_and_scope.md](docs/claims_and_scope.md).
+
+- **`sigma_miss_m`** is `null` (unsourced) in the official configuration.
+  Sourcing it requires the definition, provenance, `k_sigma` justification,
+  and start-state acceptance test in
+  [docs/task1_sigma_request.md](docs/task1_sigma_request.md). A later
+  archive investigation did not compute or accept a value. An algebraic
+  screen of trial values (100–2,000 m with a placeholder multiplier)
+  placed every configured training start outside the barrier; that screen
+  does not validate any uncertainty figure.
+- **`d_safe`** values used in comparisons (30, 40, 50, 60, and 67 m) are
+  exploratory parameter-sweep labels only, not derived or accepted safety
+  thresholds. In the official original-geometry comparisons the shield was
+  infeasible on every shield-on episode.
+- **Drag ballistic coefficients** for chief and deputy are unsourced
+  placeholders, so CW+J2+drag comparisons are excluded.
+
 The configuration under
 `configs/experiments/sigma_shield_sensitivity/experiment.json` is an
 exploratory simulator sensitivity specification, not an official configuration
